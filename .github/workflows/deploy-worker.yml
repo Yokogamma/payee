@@ -164,7 +164,7 @@ jobs:
       # The CANDIDATE's Node, not this branch's: `npm ci` enforces the
       # candidate's `engines` under `engine-strict`, so a rollback to a commit
       # that predates a Node bump would otherwise fail at install time.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: candidate/.nvmrc
       # ROOT deps are needed by the worker TEST suite since #104:
@@ -251,7 +251,7 @@ jobs:
         run: git worktree add --detach candidate "$CANDIDATE"
         env:
           CANDIDATE: ${{ inputs.candidate }}
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: candidate/.nvmrc
       # ── Config gates over the CANDIDATE, executed by TRUSTED code ──
